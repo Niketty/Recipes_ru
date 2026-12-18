@@ -153,6 +153,7 @@ function shop(id){
   if(!vis.length)h+='<p class="hint">Все продукты убраны или блюда исключены.</p>';
   if(hid.length)h+='<details style="margin:10px 0"><summary class="hint" style="cursor:pointer">Убрано, есть дома ('+hid.length+')</summary><div class="row">'+hid.map(function(e){return'<button class="f" data-unskip="'+esc(e.k)+'">↩ '+esc(cap(e.k))+"</button>"}).join("")+"</div></details>";
   h+='<div class="row"><button class="f" data-copy="1">Скопировать список</button><button class="f" data-clr="1">Снять отметки «куплено»</button></div><p class="hint">✎ — нажмите на количество, чтобы поправить (например, «1 кг» вместо «25 г»). ✕ — убрать продукт, если он уже есть дома. В скопированный список попадает то, что осталось, с вашими количествами. Одинаковые продукты с разными названиями могут не объединиться; «≈» — вес приблизительный.</p>';
+  h+='<p class="hint" style="margin-top:16px">Список помог? Поддержать проект можно во вкладке <button class="back" data-nav="thanks" data-gc="thanks/from-shop" style="padding:0">«Подяка»</button>.</p>';
   app.innerHTML=h;app._txt=txt.join("\n")}
 
 /* ---------- неделя ---------- */
@@ -283,7 +284,7 @@ var VIEWS={"":1,plate:1,week:1,shop:1,thanks:1},lastH=null;
 function hv(){var h=location.hash.slice(1);if(h===lastH)return;lastH=h;
 if(VIEWS[h]){if(h)gc("view/"+h)}else if(h.indexOf("shop/")===0){gc("view/shop-one")}else if(/^[A-Za-z0-9_-]+$/.test(h)){gc("recipe/"+h)}}
 window.addEventListener("hashchange",hv);setTimeout(hv,800);
-document.addEventListener("click",function(e){try{var t=e.target,b;
+document.addEventListener("click",function(e){try{var t=e.target,b,g=t.closest("[data-gc]");if(g)gc(g.getAttribute("data-gc"));
 if(b=t.closest("[data-mark]")){if(b.getAttribute("aria-pressed")==="false")gc("action/star")}
 else if(b=t.closest("button.f[data-wk]")){if(b.getAttribute("aria-pressed")==="false")gc("action/week-add")}
 else if(t.closest("[data-copy]")){gc("thanks/copy")}
